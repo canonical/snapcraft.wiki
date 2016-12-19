@@ -1,3 +1,3 @@
 # Snapcraft Knowledge Base
 
-## KB001
+## Test <a name="KB001"></a>
