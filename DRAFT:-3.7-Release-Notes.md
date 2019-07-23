@@ -120,7 +120,7 @@ There have been many bug fixes in this release, of those worth mentioning are:
 
 - improved error handling.
 - additional appstream icon extraction scenarios taken into account
-- modified handling of in-snap symlinks, specifically to better accommodate the merged /usr directory scheme
+- now preserves in-snap symlinks, specifically to better accommodate the merged /usr directory scheme
 - click.prompt and click.confirm expanded to query the existence of tty
   for stdin.
 
