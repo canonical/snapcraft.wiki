@@ -32,7 +32,7 @@ But, can work with:
 Additionally, a new value for `type` is now allowed, `snapd`,
 
 ### Enhanced support for apps
-Brinding the snapcraft enabled keywords closer to those offered by snapd (snap.yaml) and additional improvements with regards to error handling and schema checks:
+Added snapcraft schema support (snapcraft.yaml) for recently introduced app properties supported by snapd (snap.yaml), along with additional improvements with regards to error handling and schema checks:
 
 - Explicitly specify type string for existing options with unspecified type:
   - `stop-command`
@@ -53,14 +53,14 @@ Brinding the snapcraft enabled keywords closer to those offered by snapd (snap.y
 
 ### Faster iterations when using --use-lxd
 Since the general availability of snapd 2.39 it was made possible to retrieve snaps with a proper API in order to
-inject them into a build environment without requiring root, this allowed for a common implementation for
-build providers (i.e.; LXD and Multipass) to use. In effect this brings the same experience of snap injection (no wasted time with downloads) when working with snapcraft on a snap enabled system (i.e.; when running snapcraft from the snap).
+inject them into a build environment without requiring root.  This provided a common implementation for
+build providers (i.e.; LXD and Multipass) to use. In effect this brings the same experience of snap injection (no wasted time re-downloading snaps) when working with snapcraft on a snap enabled system (i.e.; when running snapcraft from the snap).
 The end result is that iterating on a snap should be much faster now when using LXD as there is no network overhead.
 
 ### Improved missing file experience
-From this release on, after priming, instead of getting a list of missing files existing on the build environment (host) but not part of the snap and would be necessary for the correct functioning of the snap a list of stage-packages to extend or add to the part requiring them is offered.
+After priming, instead of simply providing a list of missing dependencies that likely need to be included in the snap, the user is now offered suggestions of stage-packages that may satisfy these dependencies (and build a functioning snap).
 
-More work on this is going to take place in upcoming versions of Snapcraft to take plugs using the `content` interface into consideration.
+This work will be extended in upcoming versions of Snapcraft in order to take into account plugs using the `content` interface.
 
 ## Plugins
 
@@ -73,7 +73,7 @@ Currently, the following keyword is accepted by the plugin:
   (string, default: latest/stable)
   The Snap Store channel to install Crystal from.
 
-The crystal developer that attended wrote a nice summary and example on how to use this plugin that is now being released over at https://crystal-lang.org/2019/06/19/snapcraft-summit-montreal.html
+Brian Cardiff, a crystal developer that attended the recent Snapcraft Summit, wrote a nice summary and example on how to use this plugin, available at https://crystal-lang.org/2019/06/19/snapcraft-summit-montreal.html
 
 ### conda (new plugin)
 This is a new plugin co-developed during the summit with the Anaconda developers.
@@ -93,14 +93,14 @@ The conda plugin is pretty straight forward, the following keywords are understo
   Defaults to the latest release of miniconda.
 
 ### rust
-One of the rust developers has reviewed the plugin and offered improvements which have made it to this release.
-One of those improvements was the enforcement of the `rust-toolchain` file if present, which is no enforced in
-this release unless it is explicitly overridden by use of `rust-channel` or `rust-revision`.
+A rust developer has reviewed the plugin and suggested improvements which have made it into this release.
+
+One of those improvements was defaulting to the usage of the `rust-toolchain` file (if present), unless explicitly overridden by use of `rust-channel` or `rust-revision`.
 
 Rebuilding is now also possible using this plugin.
 
 ### ant
-Considering that the publisher for ant has released [a snap](https://snapcraft.io/ant) and that after a review of the plugin from the publisher it was decided to make the default be to use this snap as part of the plugin.
+The publisher for ant has released [a snap](https://snapcraft.io/ant) and after a review of the plugin from the publisher, the ant plugin was updated to support the use of this new snap for building ant-based projects.
 
 The following new keywords are accepted by the plugin:
 
@@ -120,7 +120,7 @@ There have been many bug fixes in this release, of those worth mentioning are:
 
 - improved error handling.
 - additional appstream icon extraction scenarios taken into account
-- understanding of merged /usr (or generally, in-snap linked directories)
+- modified handling of in-snap symlinks, specifically to better accommodate the merged /usr directory scheme
 - click.prompt and click.confirm expanded to query the existence of tty
   for stdin.
 
