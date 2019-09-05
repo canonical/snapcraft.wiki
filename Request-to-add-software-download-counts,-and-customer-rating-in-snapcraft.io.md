@@ -1,0 +1,1 @@
+Request to add software download counts, and customer rating in snapcraft.io
